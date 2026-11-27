@@ -1,0 +1,58 @@
+Reconstruction QA (not original Windows environment)
+Python 3.13.5
+Name: numpy
+Version: 2.3.5
+Name: scipy
+Version: 1.17.0
+Name: sympy
+Version: 1.14.0
+Name: networkx
+Version: 3.6.1
+Name: PyYAML
+Version: 6.0.3
+Name: requests
+Version: 2.32.5
+
+test_boolean_lexical_guard (test_project.Tests.test_boolean_lexical_guard) ... ok
+test_bounds_and_budget (test_project.Tests.test_bounds_and_budget) ... ok
+test_freeze (test_project.Tests.test_freeze) ... ok
+test_global_singletons (test_project.Tests.test_global_singletons) ... ok
+test_http_contract (test_project.Tests.test_http_contract) ... ok
+test_run_case_resume (test_project.Tests.test_run_case_resume) ... ok
+test_zero_valid (test_project.Tests.test_zero_valid) ... ok
+test_structured_budget_and_resume (test_v2.TestsV2.test_structured_budget_and_resume) ... ok
+test_templates_and_keys (test_v2.TestsV2.test_templates_and_keys) ... ok
+test_thinking_payload (test_v2.TestsV2.test_thinking_payload) ... ok
+test_config_validation (test_stopping.StopTests.test_config_validation) ... ok
+test_conservative_confirmation (test_stopping.StopTests.test_conservative_confirmation) ... ok
+test_discovery_resets_post_counts (test_stopping.StopTests.test_discovery_resets_post_counts) ... ok
+test_fixed_shadow_vs_adaptive (test_stopping.StopTests.test_fixed_shadow_vs_adaptive) ... ok
+test_resume_before_stop (test_stopping.StopTests.test_resume_before_stop) ... ok
+test_zero_valid_and_truncation_guard (test_stopping.StopTests.test_zero_valid_and_truncation_guard) ... ok
+test_calibration_frozen_seen (test_serial.SerialTests.test_calibration_frozen_seen) ... ok
+test_plan (test_serial.SerialTests.test_plan) ... ok
+test_scoring_audit (test_serial.SerialTests.test_scoring_audit) ... ok
+test_stop_ablation (test_serial.SerialTests.test_stop_ablation) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.600s
+
+OK
+
+PASS: 10 frozen source hashes + 3 original dataset hashes
+01_boolean runs 150 mean RR {'structure_vfmme': 0.290957, 'structure_uniform': 0.280895, 'memory': 0.24858, 'plain': 0.222826, 'structure_good_ucb': 0.276078}
+03_stopping runs 12 mean RR {'structure_vfmme': 0.379594}
+04_causal runs 40 mean RR {'plain': 0.825, 'uniform': 0.975, 'good_ucb': 1.0, 'vfmme': 1.0}
+05_voxel runs 40 mean RR {'good_ucb': 0.22963, 'uniform': 0.222222, 'plain': 0.059259, 'vfmme': 0.207407}
+PASS: 242 runs; 13344 saved draws; 9249274 total tokens; report=PROVISIONAL_SCORING_REVIEW_REQUIRED
+
+01_boolean: 10 instances x 3 seeds x 5 methods x 48 draws = 7200
+03_stopping: 6 instances x 2 seeds x 1 methods x 192 draws = 2304
+04_causal: 5 instances x 2 seeds x 4 methods x 48 draws = 1920
+05_voxel: 5 instances x 2 seeds x 4 methods x 48 draws = 1920
+API request cap: 13344; calibration and stopping ablation replay consume 0 additional calls.
+
+PASS: Boolean offline replay JSON byte-identical to previous audit (9504 candidates)
+PASS: plot_results.py generated 10 PNG figures
+BLOCKED: complete GitHub clone (DNS/network), real DeepSeek API (no key), exact original pip freeze unavailable.
+PASS: regenerated real calibration summary (5 rows), stopping summary (4 rows), synthetic calibration summary (45 rows); numeric fields matched reference at rel_tol=1e-10, abs_tol=1e-12.

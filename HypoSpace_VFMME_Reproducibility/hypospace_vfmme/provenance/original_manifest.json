@@ -1,0 +1,116 @@
+{
+  "profile": "standard",
+  "stages": [
+    {
+      "name": "01_boolean",
+      "task": "boolean",
+      "n": 10,
+      "seeds": [
+        43,
+        44,
+        45
+      ],
+      "budget": 48,
+      "methods": [
+        "plain",
+        "memory",
+        "structure_uniform",
+        "structure_good_ucb",
+        "structure_vfmme"
+      ],
+      "exclude": [
+        55,
+        66
+      ],
+      "target": "structure_vfmme"
+    },
+    {
+      "name": "03_stopping",
+      "task": "boolean",
+      "n": 6,
+      "seeds": [
+        43,
+        44
+      ],
+      "budget": 192,
+      "methods": [
+        "structure_vfmme"
+      ],
+      "exclude": [
+        55,
+        66
+      ],
+      "target": null
+    },
+    {
+      "name": "04_causal",
+      "task": "causal",
+      "n": 5,
+      "seeds": [
+        43,
+        44
+      ],
+      "budget": 48,
+      "methods": [
+        "plain",
+        "uniform",
+        "good_ucb",
+        "vfmme"
+      ],
+      "exclude": [],
+      "target": "vfmme"
+    },
+    {
+      "name": "05_voxel",
+      "task": "3d",
+      "n": 5,
+      "seeds": [
+        43,
+        44
+      ],
+      "budget": 48,
+      "methods": [
+        "plain",
+        "uniform",
+        "good_ucb",
+        "vfmme"
+      ],
+      "exclude": [],
+      "target": "vfmme"
+    }
+  ],
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "key_env": "OPENAI_API_KEY",
+  "upstream": "D:\\NUSCQ_ML_FP\\hypospace_vfmme\\upstream",
+  "upstream_revision": "c69e9318577b34b5b896996571aefd4ba6053f58",
+  "dataset_hashes": {
+    "boolean": "1340d8df1a8c752fa94c1649645c5e7bf5093ee6e8587290265b42825de6f8f9",
+    "causal": "57847411e044e4c247e044aa95d329fc7a9a6d153488854372e8c1d2454cfbd1",
+    "3d": "78b5587377bbf1bf0c05b52cdbf5fc8aa15d1dcf5fa261203620395209de7c1d"
+  },
+  "instance_seed": 33550337,
+  "code_hashes": {
+    "run_api.py": "85a37e4446934e254c50f3c170408c77e20162a3fb3da59a675aa45c8183425c",
+    "scheduler.py": "6bf571653db390ca35fe5cc65b3ea59dc0f9d1414c9f3a93d41b2819a0914239",
+    "stopping.py": "4ffbb3e4d37613d819b4c78d8054777448db863528b6e52b24949dd3b5e175c2",
+    "official.py": "a80c8bf4c7ceacaa90c6f2cc27e7fc719056935923a1c5889c11761fbfcdf5cc",
+    "api_client.py": "93ccca4762065ef72fed3891ad694f9ef90bb207c2849f5d16d010405ed73f3d",
+    "calibrate.py": "b165bc06eb19210508ce499fe8034ba9b5e56fb16194a28806ddd00549bb1605",
+    "simulate.py": "d758fe086e5eb6a8509f71207c1238a79924ad59cee62ad2a264c7ca10338071",
+    "analyze_api.py": "514e9511979f3341dd5a8d206c22fb5acb5e9473e5d72d29051a155833a68e9b",
+    "audit_scoring.py": "3d3c31bf8b388a72a747e31eeab2b19852009f6466b130c3165d676f4091cfd5",
+    "serial_metrics.py": "522b9f5c9c01c5c72d5da17af0bb728e140f064fa43c6b5f47e66a0870058307",
+    "validate_serial.py": "67433f108059e417cb0e0b2683a99e1a84e06f258b25ee6ba942339c2d088b6e"
+  },
+  "max_planned_calls": 13344,
+  "thinking": "disabled",
+  "temperature": 1.0,
+  "max_tokens": 512,
+  "warmup": 1,
+  "stop_mode": "fixed",
+  "stop_threshold": 0.1,
+  "stop_patience": 30,
+  "stop_min_per_arm": 10,
+  "stop_beta": 0.1
+}

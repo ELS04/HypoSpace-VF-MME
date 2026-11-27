@@ -1,0 +1,57 @@
+{
+  "status": "PROVISIONAL_SCORING_REVIEW_REQUIRED",
+  "audit": {
+    "01_boolean": "REVIEW",
+    "03_stopping": "REVIEW",
+    "04_causal": "PASS_CHECKS_ONLY",
+    "05_voxel": "PASS_CHECKS_ONLY"
+  },
+  "findings": {
+    "01_boolean": {
+      "n_runs": 150,
+      "draws": 7200,
+      "outside_gold": 49,
+      "runs_with_outside_gold": 43,
+      "summary": "D:\\NUSCQ_ML_FP\\hypospace_vfmme\\results\\validation_standard\\01_boolean\\summary.json"
+    },
+    "03_stopping": {
+      "n_runs": 12,
+      "draws": 2304,
+      "outside_gold": 10,
+      "runs_with_outside_gold": 7,
+      "summary": "D:\\NUSCQ_ML_FP\\hypospace_vfmme\\results\\validation_standard\\03_stopping\\summary.json"
+    },
+    "04_causal": {
+      "n_runs": 40,
+      "draws": 1920,
+      "outside_gold": 0,
+      "runs_with_outside_gold": 0,
+      "summary": "D:\\NUSCQ_ML_FP\\hypospace_vfmme\\results\\validation_standard\\04_causal\\summary.json"
+    },
+    "05_voxel": {
+      "n_runs": 40,
+      "draws": 1920,
+      "outside_gold": 0,
+      "runs_with_outside_gold": 0,
+      "summary": "D:\\NUSCQ_ML_FP\\hypospace_vfmme\\results\\validation_standard\\05_voxel\\summary.json"
+    }
+  },
+  "completed": [
+    "01_boolean",
+    "02_calibration",
+    "03_stopping",
+    "03_stopping_ablation",
+    "04_causal",
+    "05_voxel"
+  ],
+  "planned_calls": 13344,
+  "limitations": [
+    "No claim of superiority is made automatically; inspect paired confidence intervals.",
+    "Stopping is counterfactual replay, not actual saved calls.",
+    "Real calibration uses empirical future draws with overlapping checkpoints; not exact true missing mass.",
+    "Causal/3D use existing domain-specific legacy arms; only scheduler generalization is tested.",
+    "Seeds control case ordering/scheduler; provider sampling is not seeded.",
+    "Adapter uses explicit 3D height check; official runner parity is not proven.",
+    "Gold membership used only in offline audits and evaluation."
+  ]
+}

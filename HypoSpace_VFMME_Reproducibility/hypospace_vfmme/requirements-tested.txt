@@ -1,0 +1,7 @@
+# Tested reconstruction environment, NOT the original Windows pip freeze.
+numpy==2.3.5
+scipy==1.17.0
+sympy==1.14.0
+networkx==3.6.1
+PyYAML==6.0.3
+requests==2.32.5
