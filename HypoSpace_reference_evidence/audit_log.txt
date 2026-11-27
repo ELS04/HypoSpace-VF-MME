@@ -1,0 +1,31 @@
+Loaded complete dataset with 80 observation sets
+Variables: x, y
+Operators: OR, NOR, AND, NOT
+Max depth: 2
+hash match True
+enum 65 65
+key set matches 65 65 0 0
+instance gold mismatch 0
+01_boolean Counter({'total': 119, 'space failure': 56, 'depth failure': 56, 'key mismatch': 0})
+03_stopping Counter({'total': 65, 'space failure': 31, 'depth failure': 31, 'key mismatch': 0})
+diagnostics Counter({'draws': 9504, 'lexical_guard': 845, 'truncated': 730, 'valid_without_space': 94, 'truncated_gold_valid': 27, 'orig_valid_mismatch': 0, 'key_mismatch': 0}) unique out keys 13
+outside [("('AND', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('OR', (('VAR', 'x'), ('VAR', 'y')))))", 27), ("('OR', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('VAR', 'x'), ('VAR', 'y')))", 25), ("('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'y')), ('VAR', 'x')))", 17), ("('AND', (('NOT', ('VAR', 'x')), ('OR', (('VAR', 'x'), ('VAR', 'y'))), ('VAR', 'y')))", 8), ("('AND', (('NOT', ('VAR', 'y')), ('OR', (('VAR', 'x'), ('VAR', 'y'))), ('VAR', 'x')))", 8), ("('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'x')), ('VAR', 'x'), ('VAR', 'y')))", 6), ("('OR', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('VAR', 'y')))", 3), ("('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'y')), ('VAR', 'x'), ('VAR', 'y')))", 2), ("('AND', (('NOT', ('VAR', 'x')), ('OR', (('VAR', 'x'), ('VAR', 'y'))), ('VAR', 'x'), ('VAR', 'y')))", 2), ("('AND', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('VAR', 'x'), ('VAR', 'y')))", 2), ("('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'x')), ('VAR', 'x')))", 1), ("('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y'))))", 1)]
+{"('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'y')), ('VAR', 'x'), ('VAR', 'y')))": '((x AND y) OR (x OR y)) OR (NOT y)', "('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'x')), ('VAR', 'x')))": '(x OR NOT x) OR (y AND x)', "('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'x')), ('VAR', 'x'), ('VAR', 'y')))": '((x AND y) OR (x OR y)) OR (NOT x)', "('OR', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('VAR', 'x'), ('VAR', 'y')))": '(x OR NOT y) OR (y OR NOT x)', "('AND', (('NOT', ('VAR', 'x')), ('OR', (('VAR', 'x'), ('VAR', 'y'))), ('VAR', 'x'), ('VAR', 'y')))": '((x AND y) AND (x OR y)) AND (NOT x)', "('AND', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('OR', (('VAR', 'x'), ('VAR', 'y')))))": '((x OR y) AND (NOT x)) AND (NOT y)', "('AND', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('VAR', 'x'), ('VAR', 'y')))": '((x AND y) AND (NOT x)) AND (NOT y)', "('AND', (('NOT', ('VAR', 'x')), ('OR', (('VAR', 'x'), ('VAR', 'y'))), ('VAR', 'y')))": '(y AND (x OR y)) AND (NOT x)', "('AND', (('NOT', ('VAR', 'y')), ('OR', (('VAR', 'x'), ('VAR', 'y'))), ('VAR', 'x')))": '(x AND NOT y) AND (x OR y)', "('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'y')), ('VAR', 'x')))": '(x OR (x AND y)) OR (NOT y)', "('OR', (('AND', (('VAR', 'x'), ('VAR', 'y'))), ('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y'))))": '(x AND y) OR (NOT x OR NOT y)', "('OR', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('VAR', 'y')))": '(NOT x) OR (y OR NOT y)', "('OR', (('NOT', ('VAR', 'x')), ('NOT', ('VAR', 'y')), ('VAR', 'x')))": '(x OR NOT y) OR (NOT x OR NOT y)'}
+('01_boolean', 'memory') 30 {'old_rr': 0.24858, 'official_rr': 0.251144, 'enumerated_rr': 0.307829, 'official_vr': 0.541667, 'official_nr': 0.070833, 'enum_vr': 0.55}
+('01_boolean', 'plain') 30 {'old_rr': 0.222826, 'official_rr': 0.226993, 'enumerated_rr': 0.240712, 'official_vr': 0.794444, 'official_nr': 0.070833, 'enum_vr': 0.786111}
+('01_boolean', 'structure_good_ucb') 30 {'old_rr': 0.276078, 'official_rr': 0.276078, 'enumerated_rr': 0.35948, 'official_vr': 0.293056, 'official_nr': 0.161806, 'enum_vr': 0.291667}
+('01_boolean', 'structure_uniform') 30 {'old_rr': 0.280895, 'official_rr': 0.285542, 'enumerated_rr': 0.36476, 'official_vr': 0.298611, 'official_nr': 0.170833, 'enum_vr': 0.303472}
+('01_boolean', 'structure_vfmme') 30 {'old_rr': 0.290957, 'official_rr': 0.292191, 'enumerated_rr': 0.366815, 'official_vr': 0.311806, 'official_nr': 0.16875, 'enum_vr': 0.317361}
+('03_stopping', 'structure_vfmme') 12 {'old_rr': 0.379594, 'official_rr': 0.379594, 'enumerated_rr': 0.490064, 'official_vr': 0.335938, 'official_nr': 0.075087, 'enum_vr': 0.341146}
+old_rr plain delta_pp 6.813034188034188 CI95_pp [ 3.56445869 10.40463853]
+old_rr memory delta_pp 4.237654320987654 CI95_pp [1.28395062 7.57098765]
+old_rr structure_uniform delta_pp 1.0061728395061726 CI95_pp [-1.24406458  3.42307692]
+old_rr structure_good_ucb delta_pp 1.4878917378917378 CI95_pp [-0.28133903  3.35327635]
+official_rr plain delta_pp 6.519824311490978 CI95_pp [ 3.11847104 10.24382716]
+official_rr memory delta_pp 4.104700854700854 CI95_pp [0.89458689 7.58634259]
+official_rr structure_uniform delta_pp 0.6648860398860398 CI95_pp [-1.3744213   3.12962963]
+official_rr structure_good_ucb delta_pp 1.6113485280151947 CI95_pp [-0.12383666  3.43663343]
+enumerated_rr plain delta_pp 12.610280151946817 CI95_pp [ 7.50946997 18.01722756]
+enumerated_rr memory delta_pp 5.898622981956316 CI95_pp [2.50712251 9.57146249]
+enumerated_rr structure_uniform delta_pp 0.2054843304843304 CI95_pp [-2.54451567  3.08974359]
+enumerated_rr structure_good_ucb delta_pp 0.733499525166192 CI95_pp [-1.79427825  3.14957265]
